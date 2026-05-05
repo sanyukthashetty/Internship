@@ -1,0 +1,145 @@
+AUDIO PRE-PROCESSING
+
+import numpy as np
+import scipy.io.wavfile as wavfile
+import matplotlib.pyplot as plt
+from IPython.display import Audio
+
+
+# Step 1: Load the audio file
+sample_rate, audio_data = wavfile.read("../Lenovo/Desktop/Preprocessing/new_voice.wav")
+
+
+
+# Step 2: Check the properties of the audio file
+print(f"Sample Rate: {sample_rate} Hz")
+
+
+
+print(f"Number of Channels: {audio_data.shape[1] if len(audio_data.shape) > 1 else 1}")
+
+
+print(f"Audio Length: {len(audio_data) / sample_rate} seconds")  
+
+
+
+# Step 3: Normalize the audio data to the range of -1 to 1
+normalized_audio_data = audio_data.astype(np.float32) / np.iinfo(audio_data.dtype).max 
+
+
+
+# Step 4: Plot the audio waveform
+plt.figure(figsize=(12, 4))
+plt.plot(np.arange(len(audio_data)) / sample_rate, audio_data)
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Audio Waveform")
+plt.grid()
+plt.show()
+
+
+# Step 5: Play the audio file
+Audio(data=audio_data, rate=sample_rate)
+
+
+-----------------------------------------------------------------------------------------------------------------------
+
+VIDEO PRE-PROCESSING
+
+from moviepy.editor import VideoFileClip
+import numpy as np
+import IPython.display as ipd
+import matplotlib.pyplot as plt
+
+
+mp4_file_path = '../Lenovo/Desktop/Preprocessing/new_video.mov'
+video_clip = VideoFileClip(mp4_file_path)
+
+
+# Extract audio data from the video clip
+audio_data = video_clip.audio.to_soundarray()
+sample_rate = int(video_clip.audio.fps)
+
+
+print("Audio duration:", video_clip.duration, "seconds")
+print("Number of channels:", audio_data.shape[1])
+
+
+# Extract audio for the first channel (left channel)
+samples = audio_data[:, 0]
+
+
+# Plot the audio waveform
+plt.figure(figsize=(10, 4))
+plt.plot(np.arange(len(samples)) / sample_rate, samples)
+plt.xlabel('Time (s)')
+plt.ylabel('Amplitude')
+plt.title('Audio Waveform of Video')
+plt.grid()
+plt.show()
+
+-----------------------------------------------------------------
+
+PLAYING VIDEO FILE USING OPEN CV
+
+import cv2
+
+# Step 1: Load the video file
+video_path = "../Lenovo/Desktop/Preprocessing/new_video.mov"
+
+video_capture = cv2.VideoCapture(video_path)
+
+# Step 2: Get video properties
+frame_width = int(video_capture.get(3))  # Width of the frames in the video
+frame_height = int(video_capture.get(4))  # Height of the frames in the video
+fps = int(video_capture.get(cv2.CAP_PROP_FPS))  # Frames per second
+
+# Step 3: Video Preprocessing
+while video_capture.isOpened():
+    ret, frame = video_capture.read()
+    if not ret:
+        break
+
+    # Resize the frame to a specific width and height (e.g., 640x480)
+    resized_frame = cv2.resize(frame, (640, 480))
+
+    # Display the preprocessed frame (optional)
+    cv2.imshow("Preprocessed Video", resized_frame)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+# Step 4: Release video capture object and close any open windows
+video_capture.release()
+cv2.destroyAllWindows()
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+READING WEBCAM
+
+import cv2
+
+def read_camera():
+    try:
+        # Initialize the camera capture
+        cap = cv2.VideoCapture(0)  # 0 represents the default camera (usually the built-in webcam)
+
+        while True:
+            # Capture frame-by-frame
+            ret, frame = cap.read()
+
+            # Display the frame
+            cv2.imshow('Camera Feed', frame)
+
+            # Exit the loop when 'q' is pressed
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
+
+        # Release the camera and close the window
+        cap.release()
+        cv2.destroyAllWindows()
+
+    except Exception as e:
+        print(f"Error: {e}")
+
+if _name_ == "_main_":
+    read_camera()

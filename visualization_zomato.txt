@@ -1,0 +1,76 @@
+#location wise restaurant count
+plt.figure(figsize=(19,10))
+sns.countplot(x=data['location'])
+plt.title('Number of Restaurants in a Location')
+plt.xticks(rotation=90);
+-----------------------------------------------------
+
+#top 10 Location with maximum number of restaurants (data chart)
+top_locations=data.location.value_counts(ascending=False).head(10)
+sns.barplot(x=top_locations.index, y=top_locations.values)
+plt.xticks(rotation=45, ha='right')
+plt.title('Top 10 Location with maximum number of Restaurants')
+plt.xlabel('Location')
+plt.ylabel('Number of Restaurants');
+----------------------------------------------------------------------------------------------------
+
+# Count number of restaurants in each rating category
+high_rating= (data['rate'] >= 4).sum()
+less_rating= (data['rate'] < 4).sum()
+-----------------------------------------------------------------------------------------------------
+
+# Create bar chart
+plt.bar(['Higher Rating', 'Less rating'], [high_rating, less_rating], color=['red','green'])
+plt.xlabel('Rating')
+plt.ylabel('Number of Restaurants')
+plt.title('Number of Restaurants with rating higher or less than 4')
+plt.show()
+--------------------------------------------------------------------------------------------------------
+
+#restaurants with highest rates
+top_rating= data.groupby('name')['rate'].max().sort_values(ascending=False).head(10)
+sns.barplot(y=top_rating.index,x=top_rating.values)
+plt.title('Restaurants with maximum Rating')
+plt.xlabel('Restaurants')
+plt.ylabel('Number of Rating'); 
+---------------------------------------------------------------------------------------------------------
+
+#restaurants with highest votes
+top_votes= data.groupby('name')['votes'].max().sort_values(ascending=False).head(10)
+sns.barplot(x=top_votes.index,y=top_votes.values,palette="cubehelix" )
+plt.xticks(rotation=45,ha='right')
+plt.title('Restaurants with maximum votes')
+plt.xlabel('Restaurants')
+plt.ylabel('Number of Votes');
+----------------------------------------------------------------------------------------------------------
+
+#restaurants with online order (pie chart)
+data["online_order"].value_counts().plot(kind="pie", autopct="%1.1f%%", wedgeprops=dict(width=.3, edgecolor='w'))
+plt.title('Percentage of restaurants that offer online order');
+data["online_order"].value_counts().plot(kind="pie", autopct="%1.1f%%", wedgeprops=dict(width=.3, edgecolor='w'))
+plt.title('Percentage of restaurants that offer online order');
+----------------------------------------------------------------------------------------------------------
+
+#restaurants with online table booking (pie chart)
+data["book_table"].value_counts().plot(kind="pie", autopct="%1.1f%%", wedgeprops=dict(width=.3, edgecolor='w'))
+plt.title('Percentage of restaurants that offer online table booking');
+-------------------------------------------------------------------------------------------------------------------
+
+#top 10 expensive Restaurants Bar chart
+top_exp=data.groupby('name')['cost'].max().sort_values(ascending= False).head(10)
+sns.barplot(y=top_exp.index, x=top_exp.values,palette="rocket")
+plt.title('Top 10 Expensive Restaurants')
+plt.xlabel('Restaurants')
+plt.ylabel('Cost');
+-------------------------------------------------------------------------------------------------------------------
+
+# creating a pie chart to visualize each type of restaurant
+plt.pie(restaurant_count, labels=restaurant_count.index, explode=[0,0.02,0.1,0.1,0.1,0.1,0.1], autopct='%1.1f%%')
+plt.show()
+-------------------------------------------------------------------------------------------------------------------
+
+#top 10 Chains of Restaurants in Bangalore
+top_rest=data.name.value_counts(ascending=False).head(10)
+plt.figure(figsize=(8,5))
+sns.barplot(x=top_rest.values, y=top_rest.index,palette="viridis",)
+plt.title('Top 10 Chains of Restaurants in Bangalore');

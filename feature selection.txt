@@ -1,0 +1,256 @@
+#PRE-PROCESSING
+#IMPORT LIBRARIES
+
+import pandas as pd
+
+#the panda library is used for pre-processing as it has different types and techniques for various operations
+
+
+
+#IMPORT DATASET
+ds = pd.read_csv('gender_classification.csv')
+ds
+
+#the dataset named "gender classification" is being displayed above, along with their values and attributes
+
+
+
+
+#DISPLAY FIRST FEW COLUMNS OF THE DATASET
+
+ds.head()
+
+#top 5 columns are displayed as default to verify if the dataset is accurate or not
+
+
+
+
+#DISPLAY LAST FEW COLUMNS OF THE DATASET
+
+ds.tail()
+
+#last 5 columns are displayed as default to verify if the dataset is accurate or not
+
+
+
+
+#DISPLAY DATASET COLUMNS TO IDENTIFY ITS CHARACTERISTICS
+
+ds.columns
+
+#displaying column names are important as it is required for individual or grouped execution which helps in understanding different steps in pre-processing and give the results
+
+
+
+
+#REMOVE DUPLICATE VALUES TO ENSURE FASTER PROCESSING OF DATASET
+
+ds.drop_duplicates(inplace=True)
+
+#removing duplicates are very much important otherwise same values will be trained twice or thrice which results in slow pre-processing
+
+
+
+
+#DISPLAY NUMBER OF ROWS AND COLUMNS AFTER REMOVAL OF DUPLICATES
+ds.shape
+
+#shape of the dataset is displayed to verify if the duplicates are removed and what is the current row and column count
+
+
+
+
+
+#INFORMATION OF THE DATAFRAME SUCH AS index type, dtype, columns, non-null count , and memory usage ARE BEING DISPLAYED BELOW.
+ds.info()
+
+
+#ALSO GIVES A QUICK OVERVIEW OF THE DATASET.
+ds.describe()
+
+
+
+
+
+#CHECK IF ANY COLUMNS IN THE DATASET CONTAINS NULL VALUES
+#IF 0 IS DISPLAYED THEN THERE ARE NO NULL VALUES
+
+ds.isna().sum()
+
+
+
+
+
+#CHECKING IS THE GENDER COUNT MATCHES THE DATASET ROWS
+
+ds.gender.value_counts()
+
+#CHECKING IF THERE ARE NO OTHER VALUES IN ''GENDER'' COLUMN OTHER THAN ''MALE'' AND ''FEMALE''
+#IF NOT CHECKED, MIGHT PRODUCE AN ERROR OR TRAIN A WRONG MODEL
+
+ds.gender.unique()
+
+
+
+
+
+
+#FEATURE SELECTION
+#IMPORT LIBRARIES
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+
+
+
+#SPLIT DATASET INTO ''FEATURES'' AND ''TARGET'' VARIABLE
+feature_cols = ['long_hair', 'forehead_width_cm', 'forehead_height_cm', 'nose_wide',
+       'nose_long', 'lips_thin', 'distance_nose_to_lip_long']
+x = ds[feature_cols] # Features
+y = ds.gender # Target
+
+
+
+x #printing variable x
+x.shape #shape of variable x that is ROWS and COLUMNS
+
+
+#printing variable y
+y 
+
+#shape of variable y that is ROWS and COLUMNS
+y.shape 
+#shape of y displays only row count as there is only one column assigned to it that is 'GENDER' which is a single dimensional array"""
+
+
+#SPLIT DATASET INTO TRAINING AND TEST SET
+#ASSIGN LARGE VALUE OF DATASET TO TRAIN THAN TEST
+x_train, x_test, y_train, y_test = train_test_split(x,y, test_size = 0.25, random_state=1)
+
+x_train, x_test, y_train, y_test = train_test_split(x,y, test_size = 0.25, random_state=1)
+
+x_train.shape
+
+x_train.shape
+
+x_test.shape
+
+x_test.shape
+
+y_train.shape
+
+y_test.shape
+
+
+#VARIOUS CLASSIFIER ARE BEING USED FOR VERIFYING WHICH ALGORITHM PROVIDES HIGHEST ACCURACY
+#Decision Tree
+
+from sklearn.tree import DecisionTreeClassifier
+# Create Decision Tree classifer object
+DTC = DecisionTreeClassifier()
+
+# Train Decision Tree Classifer
+DTC = DTC.fit(x_train, y_train)
+
+#Predict the response for test dataset
+y_pred = DTC.predict(x_test)
+
+# MODEL ACCURACY, HOW OFTEN IS THE CLASSIFIER CORRECT?
+DecisionTreeClassif = metrics.accuracy_score(y_test, y_pred)
+DecisionTreeClassif
+
+#RANDOM FOREST
+from sklearn.ensemble import RandomForestClassifier
+
+clf2 = RandomForestClassifier()
+
+# Train Decision Tree Classifer
+RFC = clf2.fit(x_train, y_train)
+
+#Predict the response for test dataset
+y_pred = RFC.predict(x_test)
+
+# MODEL ACCURACY, HOW OFTEN IS THE CLASSIFIER CORRECT?
+RandomForestClassifier = metrics.accuracy_score(y_test, y_pred)
+RandomForestClassifier
+
+
+
+
+#Support Vector Machine
+from sklearn.svm import SVC
+
+SVM = SVC()
+
+# Train Decision Tree Classifer
+SVM = SVM.fit(x_train, y_train)
+
+#Predict the response for test dataset
+y_pred = SVM.predict(x_test)
+
+# MODEL ACCURACY, HOW OFTEN IS THE CLASSIFIER CORRECT?
+SupportVectorMachine = metrics.accuracy_score(y_test, y_pred)
+SupportVectorMachine
+
+
+
+
+
+
+#NaïveBayes
+from sklearn.naive_bayes import GaussianNB
+
+​
+NB = GaussianNB()
+​
+
+# Train Decision Tree Classifer
+NB = NB.fit(x_train, y_train)
+
+#Predict the response for test dataset
+
+y_pred = NB.predict(x_test)
+​
+
+# MODEL ACCURACY, HOW OFTEN IS THE CLASSIFIER CORRECT?
+
+NaïveBayes = metrics.accuracy_score(y_test, y_pred)
+
+NaïveBayes
+
+
+
+#K - Nearest Neighbor
+
+from sklearn.neighbors import KNeighborsClassifier
+​
+KNN = KNeighborsClassifier()
+
+# Train Decision Tree Classifer
+KNN = KNN.fit(x_train, y_train)
+​
+#Predict the response for test dataset
+y_pred = KNN.predict(x_test)
+​
+# MODEL ACCURACY, HOW OFTEN IS THE CLASSIFIER CORRECT?
+KNearestNeighbor = metrics.accuracy_score(y_test, y_pred)
+KNearestNeighbor
+
+
+
+
+#VISUALIZATION
+import libraries required for visualization
+import matplotlib.pyplot as plt
+​
+# Accuracy scores of the classifiers
+accuracy_scores = [DecisionTreeClassif, RandomForestClassifier, SupportVectorMachine, NaïveBayes, KNearestNeighbor]
+classifiers = ['Decision Tree', 'Random Forest', 'SVM', 'NaïveBayes', 'KNN']
+​
+plt.bar(classifiers, accuracy_scores, color=['blue', 'green', 'orange', 'red', 'purple'])
+plt.xlabel('Classifiers')
+plt.ylabel('Accuracy')
+plt.title('Classifier Accuracy Comparison')
+plt.ylim(0, 1)  # Set y-axis limits
+plt.tight_layout()
+plt.show()

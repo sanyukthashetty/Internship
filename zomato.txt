@@ -1,0 +1,77 @@
+import numpy as np # linear algebra
+import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)
+import seaborn as sns
+import matplotlib.pyplot as plt
+.......................................
+data=pd.read_csv('zomato.csv')
+
+.........................................
+# remove useless columns from dataset
+data.drop(columns=['url', 'address','phone', 'reviews_list'],inplace=True)
+..........................................
+#remove duplicates from dataset
+data.drop_duplicates(inplace=True)
+..........................................
+#rename some column names for ease in handling data  
+data.rename(columns={'approx_cost(for two people)':'cost','listed_in(type)':'listedin_type','listed_in(city)':'city'},inplace=True)
+.............................................
+#remove errors and missing values from rate column
+data.rate.unique()
+......................................................
+def cleane_rate(r):
+    if(r=="NEW" or r=="-"):
+        return np.nan
+    
+    else:
+        r=str(r).split('/')
+        r=r[0]
+    return float(r)
+data.rate=data["rate"].apply(cleane_rate)
+data.rate.head()
+.....................................................
+data.rate.unique()
+.......................................................
+#replace all the null values in rate column with mean of column
+data.rate.mean()
+...............................................
+data.rate=data['rate'].round(2)
+..........................................
+data['rate']=data['rate'].fillna(data['rate'].mean())
+..........................................
+data.isnull().sum()
+..........................................
+#convert cost dtype into float
+data.cost=data['cost'].str.replace(',','').astype(float)
+data.cost.head()
+..............................................
+#replace null values with their mode from dish_liked column 
+data['dish_liked'].mode()
+..................................................
+data['dish_liked']=data['dish_liked'].fillna('Biryani')
+
+......................................................
+data.isnull().sum()
+........................................
+#remove all nan values from dataset that are less than 1000
+data.dropna(inplace=True)
+...........................................
+data.isnull().sum()
+...........................................
+data.shape
+......................................
+data.name.unique()
+....................................................
+#total number of restaurants
+#most popular restaurant in dataset and its count
+data['name'].describe()
+
+..................................................
+print(f'Total number of restaurants in the dataset:',data.name.count())
+...................................................
+booking_online=data[data['online_order']=='Yes']
+print(f'total number of restaurants that offer online orders;',booking_online['online_order'].count())
+booking_online.head(8)
+..................................................................
+table_booking=data[data['book_table']=='Yes']
+print(f'total number of restaurants that offer booking table :',table_booking['book_table'].count())
+table_booking.head(5)
